@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>StreamFlix — Free SEO Audit for ₹1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* =============================================
+   RESET & ROOT VARIABLES
+   ============================================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#131313;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.5}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit}
+
+:root{
+  --red:#e50914;
+  --red-glow:rgba(229,9,20,0.2);
+  --dark:#131313;
+  --dark2:#0e0e0e;
+  --dark3:#1c1b1b;
+  --card:#201f1f;
+  --card2:#2a2a2a;
+  --card3:#2d2d2d;
+  --border:rgba(255,255,255,0.1);
+  --muted:#b3b3b3;
+  --white-90:rgba(255,255,255,0.9);
+  --white-80:rgba(255,255,255,0.8);
+  --accent:#ffb4aa;
+  --blue-link:#a7c8ff;
+  --montserrat:'Montserrat',sans-serif;
+  --inter:'Inter',sans-serif;
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#0e0e0e}
+::-webkit-scrollbar-thumb{background:#353534;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#e50914}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 60px;
+  background:rgba(19,19,19,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(53,53,52,0.3);
+  transition:background 0.3s;
+}
+.navbar-logo{
+  font-family:var(--montserrat);
+  font-weight:900;font-size:28px;letter-spacing:-0.5px;
+  color:var(--red);
+  text-shadow:0 0 30px rgba(229,9,20,0.4);
+}
+.navbar-links{display:flex;gap:32px;align-items:center}
+.navbar-links a{
+  color:var(--muted);font-size:14px;font-weight:500;
+  letter-spacing:0.5px;transition:color 0.2s;
+}
+.navbar-links a:hover{color:#fff}
+.navbar-links a.active{color:#fff}
+.navbar-right{display:flex;gap:12px;align-items:center}
+.btn-outline{
+  padding:8px 20px;border:1px solid var(--border);
+  border-radius:4px;color:#fff;font-size:14px;font-weight:600;
+  letter-spacing:0.5px;cursor:pointer;background:transparent;
+  transition:all 0.2s;
+}
+.btn-outline:hover{background:rgba(255,255,255,0.1)}
+.btn-red{
+  padding:8px 24px;background:var(--red);border:none;
+  border-radius:4px;color:#fff;font-size:14px;font-weight:600;
+  letter-spacing:0.5px;cursor:pointer;
+  box-shadow:0 4px 15px var(--red-glow);
+  transition:all 0.2s;
+}
+.btn-red:hover{background:#c8000f;transform:translateY(-1px)}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  overflow:hidden;padding-bottom:96px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#0a0010 0%,#1a0510 30%,#0d0005 60%,#130808 100%);
+}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://www.figma.com/api/mcp/asset/4bf6a351-30fd-4b99-9026-fdbaa00a3e52') center/cover no-repeat;
+  opacity:0.55;
+}
+.hero-gradient{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,#131313 0%,rgba(19,19,19,0.8) 20%,rgba(19,19,19,0) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1440px;width:100%;padding:0 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);padding:4px 12px;border-radius:4px;
+  margin-bottom:16px;
+}
+.hero-badge-dot{
+  width:8px;height:8px;background:#fff;border-radius:50%;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-badge span{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.hero-tag{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.hero-tag .featured{
+  background:var(--red);padding:4px 12px;border-radius:4px;
+  font-size:12px;font-weight:600;letter-spacing:0.5px;
+}
+.hero-tag .trending{
+  font-size:14px;font-weight:600;letter-spacing:0.7px;color:var(--muted);
+}
+.hero-title{
+  font-family:var(--montserrat);font-weight:800;
+  font-size:clamp(40px,6vw,64px);line-height:1.1;
+  letter-spacing:-1.28px;color:#fff;
+  text-shadow:0 4px 24px rgba(0,0,0,0.5);
+  margin-bottom:16px;
+}
+.hero-desc{
+  font-size:18px;color:rgba(255,255,255,0.9);
+  max-width:672px;line-height:1.6;margin-bottom:32px;
+}
+.hero-btns{display:flex;gap:16px;align-items:center}
+.btn-play{
+  display:flex;align-items:center;gap:8px;
+  background:var(--red);padding:12px 32px;border-radius:4px;
+  font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff;
+  border:none;cursor:pointer;
+  box-shadow:0 4px 20px var(--red-glow);
+  transition:all 0.2s;
+}
+.btn-play:hover{background:#c8000f;transform:translateY(-1px)}
+.btn-ghost{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:12px 32px;border-radius:4px;
+  font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.2)}
+
+/* =============================================
+   GENRE FILTER BAR
+   ============================================= */
+.genre-bar{
+  background:rgba(19,19,19,0.95);backdrop-filter:blur(2px);
+  border-bottom:1px solid rgba(53,53,52,0.2);
+  padding:16px 60px 17px;
+  display:flex;gap:12px;overflow-x:auto;
+  scrollbar-width:none;position:sticky;top:69px;z-index:100;
+}
+.genre-bar::-webkit-scrollbar{display:none}
+.genre-btn{
+  padding:8px 24px;border-radius:12px;
+  font-size:14px;font-weight:600;letter-spacing:0.7px;
+  border:none;cursor:pointer;white-space:nowrap;
+  transition:all 0.2s;
+}
+.genre-btn.active{
+  background:var(--red);color:#fff;
+  box-shadow:0 4px 15px var(--red-glow);
+}
+.genre-btn:not(.active){background:var(--card2);color:#e5e2e1}
+.genre-btn:not(.active):hover{background:#353534}
+
+/* =============================================
+   SECTION COMMON
+   ============================================= */
+.section{padding:48px 60px}
+.section-dark{background:var(--dark2)}
+.section-darker{background:var(--dark3)}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:16px;
+}
+.section-title{
+  font-family:var(--montserrat);font-weight:700;
+  font-size:24px;color:#fff;
+}
+.section-link{
+  font-size:14px;font-weight:600;color:var(--accent);
+  letter-spacing:0.7px;cursor:pointer;
+  transition:color 0.2s;
+}
+.section-link:hover{color:#fff}
+.section-title-lg{
+  font-family:var(--montserrat);font-weight:700;
+  font-size:32px;color:#fff;text-align:center;
+}
+
+/* =============================================
+   MOVIE ROWS (HORIZONTAL SCROLL)
+   ============================================= */
+.movie-row{overflow-x:auto;display:flex;gap:16px;padding-bottom:16px;scrollbar-width:none}
+.movie-row::-webkit-scrollbar{display:none}
+.movie-card{
+  position:relative;flex-shrink:0;
+  width:240px;aspect-ratio:2/3;border-radius:4px;overflow:hidden;
+  cursor:pointer;transition:transform 0.3s;
+}
+.movie-card:hover{transform:scale(1.04)}
+.movie-card img{width:100%;height:100%;object-fit:cover}
+.movie-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0) 50%);
+  opacity:0;transition:opacity 0.3s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:16px;
+}
+.movie-card:hover .movie-card-overlay{opacity:1}
+.movie-card-title{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.movie-card-genre{font-size:12px;color:var(--muted);margin-top:4px}
+.movie-card-btns{display:flex;gap:8px;margin-bottom:12px}
+.mc-btn-play{
+  width:40px;height:40px;background:var(--red);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  border:none;cursor:pointer;flex-shrink:0;
+}
+.mc-btn-list{
+  width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  border:none;cursor:pointer;flex-shrink:0;
+}
+
+/* =============================================
+   BENTO / FEATURED GRID (Node 1:1110)
+   ============================================= */
+.bento-hero{padding:32px 60px;padding-top:calc(69px + 32px + 36px)}
+.bento-grid{
+  display:grid;grid-template-columns:1fr 370px;
+  gap:24px;
+}
+.bento-main{
+  position:relative;border-radius:8px;overflow:hidden;
+  min-height:765px;
+}
+.bento-main img.bento-bg{
+  width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+}
+.bento-main-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,#131313 0%,rgba(19,19,19,0.8) 40%,rgba(19,19,19,0) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:48px;
+}
+.bento-side{display:flex;flex-direction:column;gap:24px}
+.bento-side-card{
+  position:relative;border-radius:8px;overflow:hidden;
+  height:370px;background:var(--card);cursor:pointer;
+}
+.bento-side-card img{width:100%;height:100%;object-fit:cover}
+.bento-side-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0) 50%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.tag-red{
+  display:inline-block;background:var(--red);padding:4px 12px;
+  border-radius:2px;font-size:12px;font-weight:500;
+  letter-spacing:0.24px;color:#e5e2e1;margin-bottom:16px;
+}
+.tag-new{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);padding:4px 12px;border-radius:2px;
+  font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff;margin-right:12px;
+}
+.bento-title{
+  font-family:var(--montserrat);font-weight:800;
+  font-size:64px;line-height:1.1;letter-spacing:-1.28px;color:#fff;
+  margin-bottom:16px;
+}
+.bento-desc{
+  font-size:18px;color:var(--muted);max-width:672px;
+  line-height:1.55;margin-bottom:32px;
+}
+
+/* =============================================
+   COMING SOON
+   ============================================= */
+.coming-soon-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.coming-card{
+  background:var(--card2);border:1px solid rgba(255,255,255,0.05);
+  border-radius:16px;display:flex;gap:24px;
+  height:289px;align-items:center;padding:5px;overflow:hidden;
+}
+.coming-card-img{
+  flex:1;min-width:0;border-radius:8px;overflow:hidden;height:100%;
+}
+.coming-card-img img{width:100%;height:100%;object-fit:cover}
+.coming-card-info{padding-right:24px;flex-shrink:0;max-width:250px}
+.coming-timer{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.coming-timer span{
+  font-size:14px;font-weight:600;letter-spacing:1.4px;
+  color:var(--red);text-transform:uppercase;
+}
+.coming-card-title{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;
+  line-height:1.3;color:#fff;margin-bottom:8px;
+}
+.coming-card-desc{font-size:16px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+.remind-btn{
+  display:flex;align-items:center;gap:4px;
+  font-size:14px;font-weight:600;letter-spacing:0.7px;
+  color:var(--red);cursor:pointer;background:none;border:none;
+  transition:opacity 0.2s;
+}
+.remind-btn:hover{opacity:0.8}
+
+/* =============================================
+   HERO SECTION (Node 1:477) - Architect
+   ============================================= */
+.hero-architect{
+  position:relative;min-height:921px;
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.hero-architect-bg{
+  position:absolute;inset:0;
+  background:url('https://www.figma.com/api/mcp/asset/4bf6a351-30fd-4b99-9026-fdbaa00a3e52') center/cover;
+  opacity:0.6;
+}
+.hero-architect-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,#131313 0%,rgba(19,19,19,0.8) 20%,rgba(19,19,19,0) 100%);
+}
+.hero-architect-content{
+  position:relative;z-index:2;
+  max-width:1440px;width:100%;padding:0 60px 96px;
+}
+
+/* =============================================
+   MOVIE ROW SECTIONS
+   ============================================= */
+.movie-section{padding:0 0 48px}
+.movie-section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 60px;margin-bottom:16px;
+}
+.movie-section-head .section-title{font-size:24px}
+.movie-section-head .section-link{color:var(--accent)}
+
+/* =============================================
+   BENTO ROW (Frozen Horizon + 4K card)
+   ============================================= */
+.bento-row{
+  display:grid;grid-template-columns:2fr 1fr;gap:24px;
+  padding:0 60px;
+}
+.bento-featured{
+  position:relative;height:400px;border-radius:4px;overflow:hidden;cursor:pointer;
+}
+.bento-featured img{width:100%;height:100%;object-fit:cover}
+.bento-featured-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(0,0,0,0.8) 0%,rgba(0,0,0,0) 60%);
+  display:flex;flex-direction:column;justify-content:center;padding:48px;
+}
+.exclusive-tag{
+  display:inline-block;background:var(--red);
+  padding:4px 12px;border-radius:4px;
+  font-size:12px;font-weight:500;letter-spacing:0.24px;color:#fff;
+  margin-bottom:16px;
+}
+.bento-4k{
+  background:var(--card);border:1px solid #353534;
+  border-radius:4px;padding:33px 33px 64px;
+  display:flex;flex-direction:column;justify-content:center;height:400px;
+}
+.bento-4k-icon{font-size:32px;margin-bottom:24px;color:var(--muted)}
+.tags-row{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+.tag-pill{
+  background:var(--card3);padding:4px 12px;border-radius:12px;
+  font-size:12px;font-weight:500;color:#e5e2e1;letter-spacing:0.24px;
+}
+
+/* =============================================
+   WHY STREAMFLIX
+   ============================================= */
+.highlights{padding:96px 60px;background:var(--dark2);text-align:center}
+.highlights-header{max-width:768px;margin:0 auto 64px}
+.highlights-header p{
+  font-size:18px;color:var(--muted);line-height:1.55;margin-top:16px;
+}
+.highlights-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:48px;
+  max-width:1320px;margin:0 auto;
+}
+.highlight-card{display:flex;flex-direction:column;align-items:center}
+.highlight-icon{
+  width:64px;height:64px;background:rgba(229,9,20,0.1);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;font-size:28px;
+}
+.highlight-title{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;
+  color:#fff;margin-bottom:12px;
+}
+.highlight-desc{font-size:16px;color:var(--muted);line-height:1.5}
+
+/* =============================================
+   PLAN SELECTION (Node 1:266)
+   ============================================= */
+.plans-section{
+  padding:48px 60px 128px;
+  background:var(--dark);
+}
+.plans-step{
+  text-align:center;font-size:12px;font-weight:500;
+  letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);
+  margin-bottom:8px;
+}
+.plans-title{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;
+  color:#fff;text-align:center;margin-bottom:8px;
+}
+.plans-features{
+  display:flex;gap:16px;justify-content:center;align-items:center;
+  margin-bottom:48px;flex-wrap:wrap;padding-top:8px;
+}
+.plans-feature{
+  display:flex;align-items:center;gap:8px;
+  font-size:16px;color:var(--muted);
+}
+.plans-feature::before{
+  content:'✓';color:var(--red);font-weight:700;
+}
+.plans-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  margin-bottom:48px;max-width:1100px;margin-left:auto;margin-right:auto;
+}
+.plan-card{
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:8px;padding:33px;position:relative;
+}
+.plan-card.recommended{
+  border:2px solid var(--red);
+  box-shadow:0 0 20px rgba(229,9,20,0.2);
+}
+.recommended-badge{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  background:var(--red);padding:4px 16px;border-radius:12px;
+  font-size:12px;font-weight:500;letter-spacing:0.24px;color:#fff;
+  white-space:nowrap;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+.plan-name{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;
+  color:#e5e2e1;margin-bottom:8px;
+}
+.plan-tagline{font-size:16px;color:var(--muted);margin-bottom:32px}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin-bottom:32px}
+.plan-price-amount{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;color:#fff;
+}
+.plan-price-period{font-size:12px;font-weight:500;color:var(--muted)}
+.plan-features{list-style:none;margin-bottom:48px}
+.plan-features li{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;border-bottom:1px solid #353534;margin-bottom:16px;
+  font-size:16px;
+}
+.plan-features li:last-child{margin-bottom:0}
+.plan-features .label{color:var(--muted)}
+.plan-features .value{color:#fff}
+.plan-bar{height:6px;border-radius:12px;background:#353534}
+.plan-bar.active{background:var(--red)}
+
+/* =============================================
+   PAYMENT / AUDIT FORM SECTION
+   ============================================= */
+.payment-section{
+  max-width:672px;margin:0 auto;padding:0 60px 64px;
+}
+.payment-card{
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:8px;padding:41px;margin-bottom:32px;
+}
+.payment-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:32px;
+}
+.payment-icon{font-size:24px;color:var(--red)}
+.payment-title{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;color:#e5e2e1;
+}
+.form-group{margin-bottom:24px}
+.form-label{
+  display:block;font-size:14px;font-weight:600;
+  letter-spacing:0.7px;color:var(--muted);margin-bottom:8px;
+}
+.form-input{
+  width:100%;background:var(--card2);border:none;border-bottom:2px solid transparent;
+  border-radius:4px 4px 0 0;padding:18px 16px;
+  font-size:16px;color:#fff;outline:none;
+  transition:border-color 0.2s;
+}
+.form-input::placeholder{color:#353534}
+.form-input:focus{border-bottom-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.legal-text{
+  font-size:12px;font-weight:500;color:var(--muted);
+  line-height:1.625;margin-bottom:32px;
+}
+.legal-text a{color:var(--blue-link);text-decoration:underline}
+
+/* =============================================
+   SUBMIT / AUDIT BUTTON
+   ============================================= */
+.audit-btn{
+  width:100%;background:var(--red);border:none;border-radius:4px;
+  padding:20px 32px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--montserrat);font-weight:700;font-size:24px;color:#fff;
+  box-shadow:0 20px 25px -5px rgba(229,9,20,0.2),0 8px 10px -6px rgba(229,9,20,0.2);
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.audit-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.audit-btn:hover{transform:translateY(-2px);box-shadow:0 24px 32px -5px rgba(229,9,20,0.3)}
+.audit-btn:hover::before{opacity:1}
+.audit-btn:active{transform:translateY(0)}
+.audit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.audit-btn-arrow{font-size:20px}
+
+.payment-brands{
+  display:flex;gap:24px;align-items:center;justify-content:center;
+  opacity:0.5;filter:saturate(0);
+}
+.brand-logo{
+  width:40px;height:24px;object-fit:contain;filter:brightness(2);
+}
+
+/* Form status messages */
+.form-msg{
+  display:none;padding:16px;border-radius:4px;
+  font-size:14px;font-weight:500;text-align:center;margin-top:16px;
+}
+.form-msg.success{
+  background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);
+  color:#4ade80;display:block;
+}
+.form-msg.error{
+  background:rgba(229,9,20,0.15);border:1px solid rgba(229,9,20,0.3);
+  color:#ff6b6b;display:block;
+}
+
+/* Loading spinner */
+.spinner{
+  display:inline-block;width:20px;height:20px;
+  border:2px solid rgba(255,255,255,0.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin 0.7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* =============================================
+   FEATURED CONTENT PREVIEW
+   ============================================= */
+.infinite-section{
+  position:relative;height:432px;border-radius:16px;overflow:hidden;
+  margin:0 60px 64px;
+}
+.infinite-section img{
+  width:100%;height:290%;object-fit:cover;
+  position:absolute;top:-95%;left:0;
+}
+.infinite-grad{
+  position:absolute;inset:32px 0 0 0;
+  background:linear-gradient(to top,#131313 0%,rgba(19,19,19,0.4) 50%,rgba(19,19,19,0) 100%);
+}
+.infinite-content{
+  position:absolute;bottom:40px;left:40px;max-width:512px;
+}
+.infinite-title{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;
+  color:#e5e2e1;margin-bottom:8px;
+}
+.infinite-desc{font-size:18px;color:var(--muted);line-height:1.55}
+
+/* =============================================
+   TESTIMONIALS
+   ============================================= */
+.testimonials{padding:64px 60px 64px;background:var(--dark)}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;
+}
+.testi-card{
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:4px;padding:33px;
+}
+.testi-card.featured{
+  border-color:rgba(229,9,20,0.3);
+  transform:scale(1.05);
+  box-shadow:0 0 24px rgba(229,9,20,0.1);
+}
+.testi-user{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.testi-avatar{
+  width:48px;height:48px;border-radius:12px;overflow:hidden;flex-shrink:0;
+}
+.testi-avatar img{width:100%;height:100%;object-fit:cover}
+.testi-name{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.testi-plan{font-size:12px;font-weight:500;color:var(--accent);letter-spacing:0.24px}
+.testi-quote{
+  font-style:italic;font-size:16px;color:var(--muted);line-height:1.625;
+}
+
+/* =============================================
+   FAQ
+   ============================================= */
+.faq-section{padding:96px 256px;background:var(--dark3)}
+.faq-title{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;
+  color:#fff;text-align:center;margin-bottom:48px;
+}
+.faq-list{max-width:768px;margin:0 auto}
+.faq-item{
+  border-bottom:1px solid #353534;overflow:hidden;
+}
+.faq-question{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 0;cursor:pointer;
+}
+.faq-question-text{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;color:#fff;
+}
+.faq-icon{
+  width:12px;height:8px;transition:transform 0.3s;flex-shrink:0;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  width:10px;height:10px;transform:rotate(45deg);
+}
+.faq-item.open .faq-icon{transform:rotate(-135deg)}
+.faq-answer{
+  max-height:0;overflow:hidden;transition:max-height 0.3s ease;
+}
+.faq-item.open .faq-answer{max-height:300px}
+.faq-answer p{
+  font-size:16px;color:var(--muted);line-height:1.6;padding-bottom:16px;
+}
+
+/* =============================================
+   CTA SECTION
+   ============================================= */
+.cta-section{
+  position:relative;margin:0 60px;
+  border-radius:4px;overflow:hidden;
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  padding:97px;text-align:center;
+  margin-bottom:64px;
+}
+.cta-bg{
+  position:absolute;inset:0;opacity:0.1;
+  background:url('https://www.figma.com/api/mcp/asset/f4c9f7c8-946c-4e13-88bd-ecb49b027801') center/cover;
+}
+.cta-content{position:relative;z-index:2}
+.cta-title{
+  font-family:var(--montserrat);font-weight:800;
+  font-size:clamp(32px,5vw,64px);line-height:1.1;
+  letter-spacing:-1.28px;color:#fff;margin-bottom:24px;
+}
+.cta-desc{
+  font-size:18px;color:var(--muted);max-width:672px;
+  margin:0 auto 32px;line-height:1.55;
+}
+.cta-input-row{
+  display:flex;gap:16px;justify-content:center;
+  max-width:512px;margin:0 auto;
+}
+.cta-input{
+  flex:1;background:var(--card3);border:none;border-radius:4px;
+  padding:18px 24px;font-size:16px;color:var(--muted);outline:none;
+}
+.cta-input:focus{box-shadow:0 0 0 2px var(--red)}
+
+/* =============================================
+   SIGN IN (Node 1:230)
+   ============================================= */
+.signin-section{
+  min-height:100vh;background:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  padding:32px 16px;
+}
+.signin-card{
+  width:100%;max-width:450px;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:4px;
+  padding:49px;
+  box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);
+}
+.signin-title{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;
+  color:#fff;margin-bottom:32px;
+}
+.signin-field{position:relative;margin-bottom:24px}
+.signin-input{
+  width:100%;background:#2d2d2d;border:none;border-radius:4px;
+  height:56px;padding:0 16px;font-size:16px;color:#fff;outline:none;
+}
+.signin-input::placeholder{color:var(--muted)}
+.signin-eye{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  cursor:pointer;opacity:0.7;
+}
+.signin-btn{
+  width:100%;background:var(--red);border:none;border-radius:4px;
+  padding:12px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;
+  box-shadow:0 10px 15px -3px rgba(229,9,20,0.2);
+  transition:all 0.2s;margin-bottom:24px;
+}
+.signin-btn:hover{background:#c8000f}
+.signin-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;
+}
+.signin-remember{display:flex;align-items:center;gap:8px}
+.signin-remember input{
+  width:16px;height:16px;background:#2d2d2d;border:none;border-radius:2px;
+  accent-color:var(--red);
+}
+.signin-remember label{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.24px}
+.signin-forgot{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0.24px;cursor:pointer}
+.signin-signup{font-size:16px;color:var(--muted);margin-bottom:16px}
+.signin-signup strong{color:#fff;font-weight:600;cursor:pointer}
+.signin-captcha{font-size:12px;font-weight:500;color:var(--muted);opacity:0.6;line-height:1.625}
+.signin-captcha a{color:#0072d7}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer{
+  background:var(--dark2);padding:48px 60px 32px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.footer-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:48px;margin-bottom:48px;
+}
+.footer-brand{font-family:var(--montserrat);font-weight:900;font-size:24px;color:var(--red);margin-bottom:16px}
+.footer-tagline{font-size:14px;color:var(--muted);line-height:1.6}
+.footer-col h4{
+  font-size:12px;font-weight:600;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px;
+}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:14px;color:var(--muted);transition:color 0.2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);
+}
+.footer-copy{font-size:14px;color:rgba(255,255,255,0.3)}
+
+/* =============================================
+   MOVIE DETAIL (Node 1:765) — Neon Vanguard
+   ============================================= */
+.detail-hero{
+  position:relative;height:870px;overflow:hidden;
+}
+.detail-hero-bg{
+  position:absolute;inset:0;
+  background:url('https://www.figma.com/api/mcp/asset/d7b8589a-4c5e-4d71-8470-c6965b425b1f') center/cover;
+}
+.detail-hero-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,#131313 0%,rgba(19,19,19,0.8) 20%,rgba(19,19,19,0) 100%);
+}
+.detail-hero-content{
+  position:absolute;bottom:0;left:0;right:384px;
+  padding:0 60px 80px;display:flex;flex-direction:column;justify-content:flex-end;
+  max-width:896px;
+}
+.detail-trailer-btn{
+  position:absolute;bottom:48px;right:60px;
+  width:64px;height:64px;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;
+}
+.detail-trailer-btn:hover{background:rgba(229,9,20,0.3)}
+.detail-trailer-btn svg{width:24px;height:24px;fill:#fff}
+.detail-content-grid{
+  display:grid;grid-template-columns:1fr 380px;gap:32px;
+  padding:0 60px 80px;
+}
+.cast-section{margin-bottom:48px}
+.cast-row{
+  display:flex;gap:24px;overflow-x:auto;
+  padding-bottom:16px;scrollbar-width:none;
+}
+.cast-row::-webkit-scrollbar{display:none}
+.cast-card{flex-shrink:0;width:128px;text-align:center}
+.cast-avatar{
+  width:128px;height:128px;border-radius:12px;overflow:hidden;
+  border:2px solid rgba(0,0,0,0);margin-bottom:12px;
+  box-shadow:0 8px 16px rgba(0,0,0,0.3);
+}
+.cast-avatar img{width:100%;height:100%;object-fit:cover}
+.cast-name{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.cast-role{font-size:12px;font-weight:500;color:var(--muted)}
+.reviews-list{display:flex;flex-direction:column;gap:24px}
+.review-card{
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:8px;padding:25px;
+}
+.review-card.top{
+  border-left:4px solid var(--red);
+}
+.review-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:16px;
+}
+.review-user{display:flex;align-items:center;gap:12px}
+.reviewer-badge{
+  width:40px;height:40px;background:#353534;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;color:var(--red);
+}
+.reviewer-name{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.reviewer-time{font-size:12px;font-weight:500;color:var(--muted)}
+.review-rating{
+  display:flex;align-items:center;gap:4px;
+  font-size:16px;font-weight:700;color:var(--red);
+}
+.review-text{font-style:italic;font-size:16px;color:rgba(255,255,255,0.8);line-height:1.625}
+.write-review{
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:8px;padding:25px;
+  margin-bottom:24px;
+}
+.write-review h4{
+  font-size:14px;font-weight:600;letter-spacing:0.7px;
+  text-transform:uppercase;color:#fff;margin-bottom:12px;
+}
+.star-row{display:flex;gap:4px;margin-bottom:12px;font-size:20px}
+.star-filled{color:#e50914}
+.star-empty{color:#353534}
+.review-textarea{
+  width:100%;height:128px;background:var(--card);border:none;
+  border-radius:4px;padding:16px;font-size:16px;color:var(--muted);
+  resize:none;outline:none;
+}
+.post-btn{
+  margin-top:12px;float:right;
+  background:var(--red);border:none;border-radius:2px;
+  padding:8px 24px;font-size:14px;font-weight:600;letter-spacing:0.7px;
+  color:#fff;cursor:pointer;transition:all 0.2s;
+}
+.post-btn:hover{background:#c8000f}
+.sidebar-rating{
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:16px;padding:33px;
+  text-align:center;margin-bottom:32px;
+}
+.global-score-label{
+  font-size:14px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--red);margin-bottom:16px;
+}
+.score-display{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.score-number{
+  font-family:var(--montserrat);font-weight:800;font-size:64px;
+  color:#fff;letter-spacing:-1.28px;
+}
+.score-stars{display:flex;font-size:16px;margin-bottom:4px}
+.score-votes{font-size:12px;font-weight:500;color:var(--muted)}
+.score-bar{
+  height:4px;background:#353534;border-radius:12px;
+  margin:16px 0 8px;overflow:hidden;
+}
+.score-bar-fill{height:100%;background:var(--red);width:96%}
+.score-pct{font-size:12px;font-weight:500;color:var(--muted)}
+.info-card{
+  background:rgba(20,20,20,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:16px;padding:33px;
+  margin-bottom:32px;
+}
+.info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,0.05);
+  margin-bottom:24px;
+}
+.info-row:last-of-type{margin-bottom:0}
+.info-label{font-size:14px;font-weight:600;letter-spacing:0.7px;color:var(--muted)}
+.info-value{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.info-badge{
+  background:#353534;border-radius:2px;padding:2px 8px;
+  font-size:10px;font-weight:700;color:#fff;
+}
+.genre-tags-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.genre-tag{
+  background:#353534;border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;padding:5px 13px;
+  font-size:12px;font-weight:500;color:#fff;
+}
+.merch-card{
+  position:relative;border-radius:16px;overflow:hidden;
+}
+.merch-card img{width:100%;height:457px;object-fit:cover}
+.merch-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0) 50%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.merch-label{
+  font-weight:700;font-size:14px;letter-spacing:0.7px;
+  color:var(--red);margin-bottom:8px;
+}
+.merch-title{
+  font-family:var(--montserrat);font-weight:700;font-size:24px;
+  color:#fff;line-height:1.25;margin-bottom:8px;
+}
+.shop-btn{
+  width:100%;background:#fff;border:none;border-radius:4px;
+  padding:12px 24px;font-size:16px;font-weight:700;color:#000;
+  cursor:pointer;transition:all 0.2s;
+}
+.shop-btn:hover{background:#f0f0f0}
+
+/* Recommendations grid */
+.reco-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:24px;
+  padding:80px 60px;background:var(--dark2);
+}
+.reco-card{cursor:pointer}
+.reco-card-img{
+  aspect-ratio:2/3;border-radius:4px;overflow:hidden;margin-bottom:8px;
+  position:relative;
+}
+.reco-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+.reco-card:hover .reco-card-img img{transform:scale(1.06)}
+.reco-card-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;
+}
+.reco-card:hover .reco-card-overlay{opacity:1}
+.play-circle{
+  width:30px;height:30px;background:rgba(255,255,255,0.9);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.reco-title{font-size:14px;font-weight:600;letter-spacing:0.7px;color:#fff}
+.reco-genre{font-size:12px;font-weight:500;color:var(--muted)}
+
+/* =============================================
+   SECTION HEADING WITH ICON
+   ============================================= */
+.icon-heading{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.icon-heading span{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;color:#fff;
+}
+
+/* =============================================
+   SIMILAR / RECO SECTION TITLE
+   ============================================= */
+.reco-section-title{
+  font-family:var(--montserrat);font-weight:700;font-size:32px;
+  color:#fff;margin-bottom:40px;padding:0 60px;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media(max-width:1100px){
+  .plans-grid{grid-template-columns:1fr 1fr}
+  .bento-grid{grid-template-columns:1fr}
+  .bento-side{display:grid;grid-template-columns:1fr 1fr}
+  .detail-content-grid{grid-template-columns:1fr}
+  .reco-grid{grid-template-columns:repeat(3,1fr)}
+  .highlights-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .navbar{padding:16px 20px}
+  .navbar-links{display:none}
+  .section,.bento-hero,.plans-section,.highlights,.testimonials{padding-left:20px;padding-right:20px}
+  .genre-bar{padding:12px 20px}
+  .plans-grid{grid-template-columns:1fr}
+  .highlights-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .faq-section{padding:60px 20px}
+  .cta-section{margin:0 20px;padding:48px 24px}
+  .cta-input-row{flex-direction:column}
+  .bento-title{font-size:36px}
+  .hero-title{font-size:36px}
+  .bento-grid{grid-template-columns:1fr}
+  .bento-side{grid-template-columns:1fr}
+  .coming-soon-grid{grid-template-columns:1fr}
+  .bento-row{grid-template-columns:1fr;padding:0 20px}
+  .detail-hero{height:500px}
+  .detail-hero-content{right:20px;padding:0 20px 40px}
+  .detail-content-grid{padding:0 20px 40px}
+  .reco-grid{grid-template-columns:repeat(2,1fr);padding:40px 20px}
+  .infinite-section{margin:0 20px 32px}
+  .payment-section{padding:0 20px 40px}
+  .hero-architect-content{padding:0 20px 60px}
+  .movie-section-head{padding:0 20px}
+  .bento-row{padding:0 20px}
+  .cta-section{margin:0 20px}
+  .footer{padding:40px 20px 24px}
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-up{animation:fadeInUp 0.6s ease both}
+.fade-up-2{animation:fadeInUp 0.6s ease 0.15s both}
+.fade-up-3{animation:fadeInUp 0.6s ease 0.3s both}
+
+/* =============================================
+   SECTION SEPARATOR
+   ============================================= */
+.sep{height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,0.05),transparent);margin:0 60px}
+
+/* =============================================
+   NAVBAR SCROLL INDICATOR
+   ============================================= */
+.nav-progress{
+  position:fixed;top:0;left:0;height:2px;background:var(--red);
+  z-index:1001;transition:width 0.1s;width:0%;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV PROGRESS -->
+<div class="nav-progress" id="navProgress"></div>
+
+<!-- =============================================
+     NAVBAR
+     ============================================= -->
+<nav class="navbar">
+  <div class="navbar-logo">STREAMFLIX</div>
+  <div class="navbar-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#browse">Browse</a>
+    <a href="#movies">Movies</a>
+    <a href="#series">Series</a>
+    <a href="#plans">Plans</a>
+  </div>
+  <div class="navbar-right">
+    <button class="btn-outline" onclick="document.getElementById('signin').scrollIntoView({behavior:'smooth'})">Sign In</button>
+    <button class="btn-red" onclick="document.getElementById('audit-form').scrollIntoView({behavior:'smooth'})">Free Audit ₹1</button>
+  </div>
+</nav>
+
+<!-- =============================================
+     PAGE 4: BROWSE (Node 1:1110) – Bento Hero + Genre Bar
+     ============================================= -->
+<section id="home">
+
+<!-- GENRE FILTER BAR -->
+<div class="genre-bar" style="margin-top:69px">
+  <button class="genre-btn active">All Categories</button>
+  <button class="genre-btn">Action</button>
+  <button class="genre-btn">Comedy</button>
+  <button class="genre-btn">Thriller</button>
+  <button class="genre-btn">Drama</button>
+  <button class="genre-btn">Sci-Fi</button>
+  <button class="genre-btn">Horror</button>
+  <button class="genre-btn">Documentary</button>
+  <button class="genre-btn">Anime</button>
+</div>
+
+<!-- BENTO HERO GRID -->
+<section class="bento-hero" id="browse" style="padding-top:36px">
+  <div class="bento-grid">
+    <!-- Main Feature -->
+    <div class="bento-main">
+      <img class="bento-bg" src="https://www.figma.com/api/mcp/asset/9288e118-49f9-4753-9ac3-93a0aec5f717" alt="Neon Ascension" style="width:100%;height:100%;object-fit:cover"/>
+      <div class="bento-main-overlay">
+        <div class="tag-red fade-up">PREMIUM ORIGINAL</div>
+        <h1 class="bento-title fade-up-2">NEON ASCENSION</h1>
+        <p class="bento-desc fade-up-3">In a city where light is currency, one outcast discovers a secret that could plunge the world into total darkness. An epic tale of survival and rebellion.</p>
+        <div class="hero-btns fade-up-3">
+          <button class="btn-play">▶ Play Now</button>
+          <button class="btn-ghost">ⓘ More Info</button>
+        </div>
+      </div>
+    </div>
+    <!-- Side Cards -->
+    <div class="bento-side">
+      <div class="bento-side-card">
+        <img src="https://www.figma.com/api/mcp/asset/9b18fa2c-aed3-4c43-97a2-8a3ceec601e6" alt="Desert Storm"/>
+        <div class="bento-side-overlay">
+          <div class="bento-side-title" style="font-family:var(--montserrat);font-weight:700;font-size:24px;color:#fff">Desert Storm</div>
+          <div style="font-size:12px;font-weight:500;color:var(--muted)">Top 10 Today • 2h 15m</div>
+        </div>
+      </div>
+      <div class="bento-side-card">
+        <img src="https://www.figma.com/api/mcp/asset/3089883a-a5cd-459e-8638-25e419baba4a" alt="The Last Echo"/>
+        <div class="bento-side-overlay">
+          <div style="font-family:var(--montserrat);font-weight:700;font-size:24px;color:#fff">The Last Echo</div>
+          <div style="font-size:12px;font-weight:500;color:var(--muted)">New Episode Out Now • Series</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON -->
+<section class="section" id="upcoming" style="padding-top:48px">
+  <div class="icon-heading">
+    <span style="font-size:20px">⏱</span>
+    <span>Coming Soon</span>
+  </div>
+  <div class="coming-soon-grid">
+    <div class="coming-card">
+      <div class="coming-card-img">
+        <img src="https://www.figma.com/api/mcp/asset/a0209386-32e8-4a72-a9ca-589aa38e5376" alt="Midnight in London"/>
+      </div>
+      <div class="coming-card-info">
+        <div class="coming-timer">
+          <span>⏱ 02:14:00:00</span>
+        </div>
+        <div class="coming-card-title">Midnight in London</div>
+        <p class="coming-card-desc">The secret life of a detective whose only friend is the shadows he chases in the fog</p>
+        <button class="remind-btn">🔔 Remind Me</button>
+      </div>
+    </div>
+    <div class="coming-card">
+      <div class="coming-card-img">
+        <img src="https://www.figma.com/api/mcp/asset/f9ba22ac-0bab-4c42-bb7b-2c44e5b3594d" alt="Abyssal Dreams"/>
+      </div>
+      <div class="coming-card-info">
+        <div class="coming-timer">
+          <span>⏱ 05:08:00:00</span>
+        </div>
+        <div class="coming-card-title">Abyssal Dreams</div>
+        <p class="coming-card-desc">Journey to the deepest parts of our oceans to discover life forms that…</p>
+        <button class="remind-btn">🔔 Remind Me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING IN TAMIL -->
+<div class="movie-section" id="movies">
+  <div class="movie-section-head">
+    <span class="section-title">Trending in Tamil</span>
+    <span class="section-link">Explore All</span>
+  </div>
+  <div class="movie-row" style="padding:0 60px">
+    <div class="movie-card">
+      <img src="https://www.figma.com/api/mcp/asset/05edaf4d-cb73-404a-8c94-1589d1e810eb" alt="Veera Jothi"/>
+      <div class="movie-card-overlay">
+        <div class="movie-card-btns">
+          <button class="mc-btn-play">▶</button>
+          <button class="mc-btn-list">＋</button>
+        </div>
+        <div class="movie-card-title">Veera Jothi</div>
+        <div class="movie-card-genre">Action • Drama • 2024</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.figma.com/api/mcp/asset/85b82864-f4dc-4b84-b307-cec2adc8e56b" alt="Kudumbam"/>
+      <div class="movie-card-overlay">
+        <div class="movie-card-btns">
+          <button class="mc-btn-play">▶</button>
+          <button class="mc-btn-list">＋</button>
+        </div>
+        <div class="movie-card-title">Kudumbam</div>
+        <div class="movie-card-genre">Family • Drama</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.figma.com/api/mcp/asset/2889225f-a4df-4684-8e76-521013472500" alt="Tamil 3"/>
+      <div class="movie-card-overlay">
+        <div class="movie-card-title">Kadal Katru</div>
+        <div class="movie-card-genre">Romance • 2024</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.figma.com/api/mcp/asset/2a79cb6d-2abd-47cd-8274-419e9690d7c7" alt="Tamil 4"/>
+      <div class="movie-card-overlay">
+        <div class="movie-card-title">Nila Kavithai</div>
+        <div class="movie-card-genre">Drama • 2023</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.figma.com/api/mcp/asset/42498e8a-5213-457a-9f01-35b9ca2321d6" alt="Tamil 5"/>
+      <div class="movie-card-overlay">
+        <div class="movie-card-title">Yen Iniya</div>
+        <div class="movie-card-genre">Thriller • 2024</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP TELUGU -->
+<div class="movie-section">
+  <div class="movie-section-head">
+    <span class="section-title">Top Telugu Blockbusters</span>
+    <span class="section-link">Explore All</span>
+  </div>
+  <div class="movie-row" style="padding:0 60px">
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/8d56d991-b495-4082-b2a7-77dc7de5a746" alt="T1"/><div class="movie-card-overlay"><div class="movie-card-title">Arjuna Reddy</div><div class="movie-card-genre">Action • 2024</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/9f1985ad-3ef0-4ff4-9221-17206378aa3c" alt="T2"/><div class="movie-card-overlay"><div class="movie-card-title">Premikudu</div><div class="movie-card-genre">Romance • 2023</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/30dbc285-53be-4af6-bf3f-309f937c972a" alt="T3"/><div class="movie-card-overlay"><div class="movie-card-title">Pawan Kalyan</div><div class="movie-card-genre">Action • 2024</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/fdcc11f2-26c6-47e8-86df-066a958d68c6" alt="T4"/><div class="movie-card-overlay"><div class="movie-card-title">Naa Peru Surya</div><div class="movie-card-genre">Drama • 2023</div></div></div>
+  </div>
+</div>
+
+<!-- MALAYALAM & KANNADA -->
+<div class="movie-section">
+  <div class="movie-section-head">
+    <span class="section-title">Award Winning Malayalam &amp; Kannada</span>
+    <span class="section-link">Explore All</span>
+  </div>
+  <div class="movie-row" style="padding:0 60px">
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/7a84cf2d-2bc0-4f75-92a0-13f9f7fa19a5" alt="M1"/><div class="movie-card-overlay"><div class="movie-card-title">Kayamkulam</div><div class="movie-card-genre">Historical • 2024</div></div></div>
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/3a39c927-9d8e-4b56-993a-48cc8960e4c1" alt="M2"/><div class="movie-card-overlay"><div class="movie-card-title">Kantara</div><div class="movie-card-genre">Thriller • 2022</div></div></div>
+  </div>
+</div>
+
+<!-- HINDI -->
+<div class="movie-section">
+  <div class="movie-section-head">
+    <span class="section-title">Must-Watch Hindi Cinema</span>
+    <span class="section-link">Explore All</span>
+  </div>
+  <div class="movie-row" style="padding:0 60px">
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/e570dd2b-c93a-4c08-9963-e4a26011aa99" alt="H1"/><div class="movie-card-overlay"><div class="movie-card-title">Gangubai</div><div class="movie-card-genre">Drama • 2022</div></div></div>
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/878cce17-58f5-43db-91db-ca5a207b05d7" alt="H2"/><div class="movie-card-overlay"><div class="movie-card-title">Jaane Jaan</div><div class="movie-card-genre">Thriller • 2023</div></div></div>
+  </div>
+</div>
+
+<!-- INTERNATIONAL -->
+<div class="movie-section">
+  <div class="movie-section-head">
+    <span class="section-title">International Hits</span>
+    <span class="section-link">Explore All</span>
+  </div>
+  <div class="movie-row" style="padding:0 60px">
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/c228f5d9-ac22-4fb2-9ed5-bb91706eb8f6" alt="I1"/><div class="movie-card-overlay"><div class="movie-card-title">Oppenheimer</div><div class="movie-card-genre">Biopic • 2023</div></div></div>
+    <div class="movie-card" style="width:300px"><img src="https://www.figma.com/api/mcp/asset/fd24eea0-b5b8-4d20-9a4a-89b0779688f6" alt="I2"/><div class="movie-card-overlay"><div class="movie-card-title">Napoleon</div><div class="movie-card-genre">Historical • 2023</div></div></div>
+  </div>
+</div>
+
+</section>
+
+<!-- =============================================
+     PAGE 3: MAIN HERO (Node 1:477) — THE ARCHITECT
+     ============================================= -->
+<section class="hero-architect" id="series">
+  <div class="hero-architect-bg"></div>
+  <div class="hero-architect-grad"></div>
+  <div class="hero-architect-content">
+    <div class="hero-tag">
+      <span class="featured">FEATURED</span>
+      <span class="trending">Trending in Global Top 10</span>
+    </div>
+    <h1 style="font-family:var(--montserrat);font-weight:800;font-size:clamp(40px,5vw,64px);letter-spacing:-1.28px;color:#fff;line-height:1.1;margin-bottom:16px;text-shadow:0 4px 24px rgba(0,0,0,0.5)">THE ARCHITECT</h1>
+    <p style="font-size:18px;color:var(--muted);max-width:672px;line-height:1.6;margin-bottom:32px">In a world where memories can be reconstructed, one rogue technician discovers a hidden fragment that could dismantle the city's neural network forever. A gripping cinematic masterpiece.</p>
+    <div class="hero-btns">
+      <button class="btn-play">▶ Watch Now</button>
+      <button class="btn-ghost">＋ My List</button>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING NOW ROW -->
+<section class="section" style="padding-top:48px;padding-bottom:48px;background:var(--dark)">
+  <div class="section-header">
+    <span class="section-title">Trending Now</span>
+    <span class="section-link">View All</span>
+  </div>
+  <div class="movie-row">
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/0ae7cd69-5258-42c2-bd1e-944e92b4a579" alt="Interstellar Drift"/><div class="movie-card-overlay"><div class="movie-card-title">Interstellar Drift</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/dd958884-5bca-40dd-8339-aa9786e67a48" alt="Neon Nights"/><div class="movie-card-overlay"><div class="movie-card-title">Neon Nights</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/999653b6-4007-4ed3-90bb-0178548b479e" alt="Deep Woods"/><div class="movie-card-overlay"><div class="movie-card-title">Deep Woods</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/490f893e-5b82-4839-ac12-7844b9cd8378" alt="Velocity"/><div class="movie-card-overlay"><div class="movie-card-title">Velocity</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/4cb4459c-802e-4a8d-87b5-78c459772ff9" alt="Classic Rewind"/><div class="movie-card-overlay"><div class="movie-card-title">Classic Rewind</div></div></div>
+    <div class="movie-card"><img src="https://www.figma.com/api/mcp/asset/e20d511e-2884-48ea-89fe-3cbae54f08bb" alt="Rise of Fire"/><div class="movie-card-overlay"><div class="movie-card-title">Rise of Fire</div></div></div>
+  </div>
+</section>
+
+<!-- BENTO ROW — Frozen Horizon + 4K card -->
+<div class="bento-row" style="padding-top:24px;padding-bottom:48px;background:var(--dark)">
+  <div class="bento-featured">
+    <img src="https://www.figma.com/api/mcp/asset/9427c30c-b1d3-43e8-8adf-833dc8a00d6b" alt="Frozen Horizon"/>
+    <div class="bento-featured-overlay">
+      <span class="exclusive-tag">EXCLUSIVE PREMIERE</span>
+      <h3 style="font-family:var(--montserrat);font-weight:700;font-size:32px;color:#fff;margin-bottom:8px">Frozen Horizon</h3>
+      <p style="font-size:16px;color:var(--muted);max-width:384px;line-height:1.5;margin-bottom:24px">Survival is the only mission in the coldest place on Earth. Stream the season finale now.</p>
+      <button style="background:#fff;border:none;border-radius:4px;padding:8px 24px;font-size:14px;font-weight:700;color:#000;cursor:pointer">Start Watching</button>
+    </div>
+  </div>
+  <div class="bento-4k">
+    <div class="bento-4k-icon">📺</div>
+    <h3 style="font-family:var(--montserrat);font-weight:700;font-size:24px;color:#fff;margin-bottom:16px">4K Ultra HD Streaming</h3>
+    <p style="font-size:16px;color:var(--muted);line-height:1.5">Experience every detail with crystal clear precision. All our originals are available in stunning 4K and Dolby Atmos.</p>
+    <div class="tags-row">
+      <span class="tag-pill">4K</span>
+      <span class="tag-pill">HDR10+</span>
+      <span class="tag-pill">ATMOS</span>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     PAGE 5: MOVIE DETAIL (Node 1:765) — Neon Vanguard
+     ============================================= -->
+<section id="detail">
+  <div class="detail-hero">
+    <div class="detail-hero-bg"></div>
+    <div class="detail-hero-grad"></div>
+    <div class="detail-hero-content">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+        <span class="tag-new">NEW</span>
+        <span style="font-size:14px;font-weight:600;letter-spacing:0.7px;color:rgba(255,255,255,0.8)">2024 • 2h 15m • Sci-Fi Noir</span>
+      </div>
+      <h1 style="font-family:var(--montserrat);font-weight:800;font-size:clamp(36px,5vw,64px);letter-spacing:-1.28px;color:#fff;line-height:1.1;margin-bottom:24px">Neon Vanguard:<br>Retribution</h1>
+      <p style="font-size:18px;color:rgba(255,255,255,0.9);max-width:672px;line-height:1.625;margin-bottom:24px">In a world where memories are traded like currency, a rogue detective must uncover the truth behind a vanished corporate heir before his own past is permanently deleted.</p>
+      <div class="hero-btns" style="padding-top:16px">
+        <button class="btn-play" style="font-family:var(--montserrat);font-size:24px;font-weight:700;padding:12px 32px">▶ Play Now</button>
+        <button class="btn-ghost" style="font-family:var(--montserrat);font-size:24px;font-weight:700;padding:12px 32px">ⓘ More Info</button>
+      </div>
+    </div>
+    <div class="detail-trailer-btn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="detail-content-grid" style="padding-top:48px">
+    <!-- LEFT COLUMN -->
+    <div>
+      <!-- CAST -->
+      <div class="cast-section">
+        <h2 style="font-family:var(--montserrat);font-weight:700;font-size:32px;color:#fff;margin-bottom:24px">Top Cast</h2>
+        <div class="cast-row">
+          <div class="cast-card">
+            <div class="cast-avatar"><img src="https://www.figma.com/api/mcp/asset/2974ac82-a2ad-4513-a2ed-f43d4b7bb36e" alt="Alexander Reed"/></div>
+            <div class="cast-name">Alexander Reed</div><div class="cast-role">Elias Thorne</div>
+          </div>
+          <div class="cast-card">
+            <div class="cast-avatar"><img src="https://www.figma.com/api/mcp/asset/88230230-d34c-461d-b7b3-c3455c02a483" alt="Sofia Chen"/></div>
+            <div class="cast-name">Sofia Chen</div><div class="cast-role">Detective Mira</div>
+          </div>
+          <div class="cast-card">
+            <div class="cast-avatar"><img src="https://www.figma.com/api/mcp/asset/97b46b9e-b2ee-406b-8ee5-1a740cff7a68" alt="Marcus Vane"/></div>
+            <div class="cast-name">Marcus Vane</div><div class="cast-role">The Controller</div>
+          </div>
+          <div class="cast-card">
+            <div class="cast-avatar"><img src="https://www.figma.com/api/mcp/asset/ff8c2b8a-5369-4e39-ba9a-e1e226562d84" alt="Elena Sokolov"/></div>
+            <div class="cast-name">Elena Sokolov</div><div class="cast-role">Proxy Seven</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px">
+          <h2 style="font-family:var(--montserrat);font-weight:700;font-size:32px;color:#fff">User Reviews</h2>
+          <span style="font-size:14px;font-weight:600;color:var(--red);cursor:pointer;letter-spacing:0.7px">View All 1.2k Reviews</span>
+        </div>
+        <!-- Write Review -->
+        <div class="write-review">
+          <h4>WRITE A REVIEW</h4>
+          <div class="star-row">
+            <span class="star-filled">★</span><span class="star-filled">★</span>
+            <span class="star-filled">★</span><span class="star-filled">★</span>
+            <span class="star-empty">★</span>
+          </div>
+          <textarea class="review-textarea" placeholder="Share your thoughts on the movie..."></textarea>
+          <div style="overflow:hidden">
+            <button class="post-btn">Post Review</button>
+          </div>
+        </div>
+        <div class="reviews-list">
+          <div class="review-card top">
+            <div class="review-header">
+              <div class="review-user">
+                <div class="reviewer-badge">JD</div>
+                <div><div class="reviewer-name">John Doe</div><div class="reviewer-time">2 days ago</div></div>
+              </div>
+              <div class="review-rating">★ 4.5</div>
+            </div>
+            <p class="review-text">"The visual effects are absolutely stunning. The neon aesthetic combined with the gritty rainy atmosphere makes every frame look like a masterpiece. The plot is a bit complex but definitely worth the watch for sci-fi fans."</p>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-user">
+                <div class="reviewer-badge">SK</div>
+                <div><div class="reviewer-name">Sarah K.</div><div class="reviewer-time">1 week ago</div></div>
+              </div>
+              <div class="review-rating">★ 5.0</div>
+            </div>
+            <p class="review-text">"Best movie of the year! The performance by Alexander Reed was breathtaking. I haven't seen world-building this good in a long time. 10/10 would recommend."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div>
+      <div class="sidebar-rating">
+        <div class="global-score-label">GLOBAL STREAMSCORE</div>
+        <div class="score-display">
+          <div class="score-number">4.8</div>
+          <div>
+            <div class="score-stars"><span style="color:var(--red)">★★★★</span><span style="color:#353534">★</span></div>
+            <div class="score-votes">85k Votes</div>
+          </div>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill"></div></div>
+        <div class="score-pct">96% of users liked this movie</div>
+      </div>
+      <div class="info-card">
+        <div class="info-row"><span class="info-label">Director</span><span class="info-value">Denis Villeneuve</span></div>
+        <div class="info-row"><span class="info-label">Studio</span><span class="info-value">StreamFlix Originals</span></div>
+        <div class="info-row"><span class="info-label">Resolution</span><span class="info-badge">4K HDR</span></div>
+        <div class="info-row" style="border:none;margin-bottom:0"><span class="info-label">Audio</span><span class="info-value">Dolby Atmos</span></div>
+        <div class="genre-tags-wrap">
+          <span class="genre-tag">Futuristic</span>
+          <span class="genre-tag">Mystery</span>
+          <span class="genre-tag">Dystopian</span>
+          <span class="genre-tag">Artificial Intelligence</span>
+        </div>
+      </div>
+      <div class="merch-card">
+        <img src="https://www.figma.com/api/mcp/asset/c3a98e0a-68b0-4f9b-ade8-b9dc8df5cb60" alt="Merchandise"/>
+        <div class="merch-overlay">
+          <div class="merch-label">LIMITED EDITION</div>
+          <div class="merch-title">Official Neon Vanguard Collectibles</div>
+          <button class="shop-btn">Shop Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMILAR RECOMMENDATIONS -->
+  <div style="padding-bottom:80px;background:var(--dark2)">
+    <h2 class="reco-section-title" style="padding-top:80px">Similar Recommendations</h2>
+    <div class="reco-grid" style="padding-top:0">
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/3d7e0e77-1c63-4236-b5ba-c9451465767a" alt="Silicon Dreams"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">Silicon Dreams</div><div class="reco-genre">Sci-Fi • 2023</div></div>
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/f9b4d4fb-26b3-44be-b899-a5573cf21be8" alt="Astra: Lost"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">Astra: Lost</div><div class="reco-genre">Space Horror • 2024</div></div>
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/38385b85-97f7-45b9-b64e-51016c320959" alt="Chinatown 2088"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">Chinatown 2088</div><div class="reco-genre">Noir • 2022</div></div>
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/769726aa-8973-4c62-b74b-fb96218ca880" alt="Orbital"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">Orbital</div><div class="reco-genre">Thriller • 2024</div></div>
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/3b3a9d98-cb99-49eb-96fb-d3ddcfc951e5" alt="System Reset"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">System Reset</div><div class="reco-genre">Action • 2023</div></div>
+      <div class="reco-card"><div class="reco-card-img"><img src="https://www.figma.com/api/mcp/asset/c2092847-c5c1-4979-acf0-be60edf02583" alt="The Void"/><div class="reco-card-overlay"><div class="play-circle">▶</div></div></div><div class="reco-title">The Void</div><div class="reco-genre">Horror • 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     WHY STREAMFLIX (Node 1:477 – Highlights)
+     ============================================= -->
+<section class="highlights" id="highlights">
+  <div class="highlights-header">
+    <h2 class="section-title-lg">Why Choose StreamFlix?</h2>
+    <p>We deliver more than just movies. We deliver a complete cinematic ecosystem tailored to your lifestyle.</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-icon">📥</div>
+      <div class="highlight-title">Offline Viewing</div>
+      <p class="highlight-desc">Download your favorite titles and watch them anywhere, even without an internet connection.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">📱</div>
+      <div class="highlight-title">Multiple Devices</div>
+      <p class="highlight-desc">Stream on your phone, tablet, laptop, and TV at the same time without extra costs.</p>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">👶</div>
+      <div class="highlight-title">Kid-Safe Profiles</div>
+      <p class="highlight-desc">Create dedicated profiles for kids with age-appropriate content and parental controls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PLANS (Node 1:266)
+     ============================================= -->
+<section class="plans-section" id="plans">
+  <p class="plans-step">STEP 2 OF 3</p>
+  <h2 class="plans-title">Choose the plan that's right for you</h2>
+  <div class="plans-features">
+    <span class="plans-feature">Watch all you want. Ad-free.</span>
+    <span class="plans-feature">Recommendations just for you.</span>
+    <span class="plans-feature">Change or cancel your plan anytime.</span>
+  </div>
+  <div class="plans-grid">
+    <!-- Basic -->
+    <div class="plan-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-tagline">Good for single viewers.</div>
+      <div class="plan-price"><span class="plan-price-amount">$9.99</span><span class="plan-price-period">/mo</span></div>
+      <ul class="plan-features">
+        <li><span class="label">Resolution</span><span class="value">720p (HD)</span></li>
+        <li><span class="label">Simultaneous screens</span><span class="value">1</span></li>
+        <li><span class="label">Devices to download</span><span class="value">1</span></li>
+      </ul>
+      <div class="plan-bar"></div>
+    </div>
+    <!-- Standard -->
+    <div class="plan-card recommended">
+      <div class="recommended-badge">RECOMMENDED</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-tagline">Great for couples and households.</div>
+      <div class="plan-price"><span class="plan-price-amount">$15.49</span><span class="plan-price-period">/mo</span></div>
+      <ul class="plan-features">
+        <li><span class="label">Resolution</span><span class="value">1080p (Full HD)</span></li>
+        <li><span class="label">Simultaneous screens</span><span class="value">2</span></li>
+        <li><span class="label">Devices to download</span><span class="value">2</span></li>
+      </ul>
+   
